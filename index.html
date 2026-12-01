@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proconsult Technologies | Infor SyteLine Consulting / Services-conseils SyteLine</title>
+<meta name="description" content="Proconsult Technologies Inc. offers personalized and professional Infor SyteLine (CloudSuite Industrial) services since 2001: implementation, upgrades and SaaS migrations, customization, EDI and integration, reporting, database administration and support.">
+<link rel="canonical" href="https://www.proconsult.ca/">
+<meta name="theme-color" content="#060a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #060a14;
+    --bg-2: #0a1120;
+    --panel: rgba(255,255,255,.035);
+    --panel-2: rgba(255,255,255,.06);
+    --line: rgba(255,255,255,.09);
+    --ink: #e6edf7;
+    --muted: #93a3b8;
+    --cyan: #22d3ee;
+    --blue: #3b82f6;
+    --violet: #1e40af;
+    --grad: linear-gradient(100deg, #22d3ee 0%, #2563eb 55%, #1e3a8a 100%);
+    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); line-height: 1.6; overflow-x: hidden; }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1140px; margin: 0 auto; padding: 0 24px; position: relative; }
+  body.lang-en .fr, body.lang-fr .en { display: none !important; }
+  .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ambient glow behind whole page */
+  .aurora { position: fixed; inset: -20vh -20vw; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(40vw 40vw at 15% 10%, rgba(59,130,246,.16), transparent 60%),
+      radial-gradient(35vw 35vw at 85% 30%, rgba(30,64,175,.13), transparent 60%),
+      radial-gradient(40vw 40vw at 50% 100%, rgba(34,211,238,.08), transparent 60%);
+    animation: drift 24s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate3d(3vw, -4vh, 0) rotate(4deg); } }
+
+  /* header */
+  header { position: fixed; top: 0; left: 0; right: 0; z-index: 20; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
+  header.scrolled { background: rgba(6,10,20,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: var(--line); }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+  .logo { font-weight: 800; font-size: 1.15rem; color: var(--ink); letter-spacing: -.01em; white-space: nowrap; display: flex; align-items: center; gap: 10px; }
+  .logo:hover { text-decoration: none; }
+  .logo-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--grad); display: grid; place-items: center; box-shadow: 0 0 22px rgba(59,130,246,.55); }
+  .logo-mark svg { width: 16px; height: 16px; }
+  nav { display: flex; align-items: center; gap: 22px; }
+  nav a { color: var(--muted); font-size: .9rem; font-weight: 500; transition: color .2s; }
+  nav a:hover { color: var(--ink); text-decoration: none; }
+  .lang-btn { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 6px 11px; font: 600 .78rem "Inter", sans-serif; color: var(--ink); cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+  .lang-btn:hover { border-color: var(--cyan); box-shadow: 0 0 14px rgba(34,211,238,.35); }
+
+  /* hero */
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 120px 0 80px; overflow: hidden; }
+  #net { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+  .hero::after { content: ""; position: absolute; inset: auto 0 0 0; height: 180px; background: linear-gradient(transparent, var(--bg)); z-index: 1; pointer-events: none; }
+  .hero .wrap { z-index: 2; display: grid; grid-template-columns: 1.15fr .85fr; gap: 48px; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 6px 14px 6px 8px; font-size: .8rem; color: var(--muted); backdrop-filter: blur(6px); }
+  .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 0 0 rgba(34,211,238,.7); animation: ping 2s infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(34,211,238,.6); } 80%,100% { box-shadow: 0 0 0 10px rgba(34,211,238,0); } }
+  .hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.5rem); line-height: 1.1; font-weight: 800; letter-spacing: -.03em; margin-top: 22px; }
+  .typed-line { display: block; min-height: 1.15em; }
+  .caret { display: inline-block; width: 3px; height: .9em; background: var(--cyan); margin-left: 4px; vertical-align: -.08em; animation: blink 1s steps(1) infinite; box-shadow: 0 0 10px var(--cyan); }
+  @keyframes blink { 50% { opacity: 0; } }
+  .hero p.lead { font-size: 1.1rem; color: var(--muted); max-width: 600px; margin-top: 22px; }
+  .cta { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 10px; font-weight: 600; font-size: .95rem; transition: transform .2s, box-shadow .2s, background .2s; }
+  .btn:hover { text-decoration: none; transform: translateY(-2px); }
+  .btn-primary { background: var(--grad); color: #fff; box-shadow: 0 8px 28px -8px rgba(59,130,246,.7); }
+  .btn-primary:hover { box-shadow: 0 12px 36px -8px rgba(30,64,175,.8); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--ink); background: var(--panel); }
+  .btn-ghost:hover { background: var(--panel-2); }
+
+  /* console */
+  .console { border: 1px solid var(--line); border-radius: 14px; background: rgba(10,17,32,.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 30px 80px -20px rgba(0,0,0,.6), 0 0 0 1px rgba(59,130,246,.08), 0 0 60px -10px rgba(59,130,246,.25); overflow: hidden; position: relative; }
+  .console::before { content: ""; position: absolute; inset: -1px; border-radius: 14px; padding: 1px; background: linear-gradient(140deg, rgba(34,211,238,.6), transparent 40%, transparent 60%, rgba(30,64,175,.6)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+  .console-bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .console-bar i { width: 10px; height: 10px; border-radius: 50%; background: #2a3548; }
+  .console-bar span { margin-left: 8px; font: 500 .75rem var(--mono); color: var(--muted); }
+  .console-body { font: .82rem/1.75 var(--mono); padding: 16px 18px 20px; min-height: 290px; color: #c4d2e6; }
+  .console-body .p { color: var(--cyan); }
+  .console-body .ok { color: #34d399; }
+  .console-body .dim { color: #64748b; }
+  .console-body .hl { color: #93c5fd; }
+  .console-body .row { display: flex; align-items: center; gap: 10px; }
+  .console-body .row .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .console-body .row .st { white-space: nowrap; margin-left: auto; }
+  .bar { flex: 1; min-width: 36px; height: 6px; border-radius: 3px; background: #1c2638; overflow: hidden; }
+  .bar b { display: block; height: 100%; width: 0; background: var(--grad); transition: width .9s ease; }
+
+  /* stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 64px; position: relative; z-index: 2; }
+  .stat { border: 1px solid var(--line); background: var(--panel); border-radius: 12px; padding: 18px 20px; backdrop-filter: blur(6px); }
+  .stat .num { font-size: 1.75rem; font-weight: 800; letter-spacing: -.02em; }
+  .stat .lbl { font-size: .84rem; color: var(--muted); }
+
+  /* sections */
+  section.block { padding: 96px 0; position: relative; }
+  .sec-head { max-width: 740px; margin-bottom: 44px; }
+  .kicker { font: 500 .78rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--cyan); display: inline-flex; align-items: center; gap: 10px; }
+  .kicker::before { content: ""; width: 22px; height: 1px; background: var(--cyan); box-shadow: 0 0 8px var(--cyan); }
+  .sec-head h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.02em; margin-top: 10px; line-height: 1.2; font-weight: 700; }
+  .sec-head p { color: var(--muted); margin-top: 12px; }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { --mx: 50%; --my: 50%; position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 26px; overflow: hidden; transition: border-color .3s, transform .3s; }
+  .card::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .3s; pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx) var(--my), rgba(59,130,246,.16), transparent 45%); }
+  .card:hover { border-color: rgba(59,130,246,.45); transform: translateY(-3px); }
+  .card:hover::before { opacity: 1; }
+  .card > * { position: relative; }
+  .card h3 { font-size: 1.05rem; margin-bottom: 8px; font-weight: 600; }
+  .card p { color: var(--muted); font-size: .94rem; }
+  .icon { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; margin-bottom: 16px; background: linear-gradient(140deg, rgba(34,211,238,.16), rgba(30,64,175,.16)); border: 1px solid rgba(59,130,246,.3); }
+  .icon svg { width: 21px; height: 21px; stroke: var(--cyan); fill: none; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tag { display: inline-block; font: 500 .72rem var(--mono); letter-spacing: .04em; color: var(--cyan); background: rgba(34,211,238,.08); border: 1px solid rgba(34,211,238,.25); border-radius: 6px; padding: 2px 8px; margin-bottom: 12px; text-transform: uppercase; }
+
+  .other { margin-top: 30px; }
+  .other h3 { font: 500 .78rem var(--mono); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span.chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 7px 15px; font-size: .86rem; color: var(--ink); transition: border-color .2s, box-shadow .2s; }
+  .chips span.chip:hover { border-color: var(--cyan); box-shadow: 0 0 16px -4px rgba(34,211,238,.6); }
+
+  /* approach */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; position: relative; counter-reset: step; }
+  .steps::before { content: ""; position: absolute; top: 25px; left: 26px; right: 26px; height: 1px; background: linear-gradient(90deg, var(--cyan), var(--violet)); opacity: .45; }
+  .step { position: relative; }
+  .step .n { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; font: 600 .95rem var(--mono); color: #fff; background: var(--bg); border: 1px solid rgba(59,130,246,.55); box-shadow: 0 0 24px -4px rgba(59,130,246,.7), inset 0 0 14px rgba(59,130,246,.25); margin-bottom: 18px; position: relative; z-index: 1; }
+  .step .card { padding: 22px; }
+
+  /* about */
+  .about-text p { max-width: 800px; color: var(--ink); font-size: 1.04rem; }
+  .people { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 30px; }
+  .avatar { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-weight: 800; font-size: 1.05rem; background: var(--grad); color: #fff; margin-bottom: 14px; box-shadow: 0 0 26px -6px rgba(59,130,246,.8); }
+  .person .title { font: 500 .78rem var(--mono); color: var(--cyan); letter-spacing: .04em; text-transform: uppercase; margin-bottom: 10px; }
+  .person .mail { margin-top: 14px; font-size: .92rem; }
+  .note { margin-top: 20px; color: var(--muted); font-size: .92rem; }
+
+  /* contact */
+  .contact { display: grid; grid-template-columns: 1.1fr 1fr; gap: 22px; align-items: stretch; }
+  .contact-list { list-style: none; margin-top: 6px; }
+  .contact-list li { padding: 14px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 130px 1fr; gap: 12px; }
+  .contact-list li:last-child { border-bottom: 0; }
+  .contact-list .k { font: 500 .74rem var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .08em; padding-top: 3px; }
+  .contact-box { position: relative; border-radius: 14px; padding: 32px; overflow: hidden; border: 1px solid rgba(59,130,246,.35);
+    background: radial-gradient(120% 120% at 100% 0%, rgba(30,64,175,.28), transparent 50%), radial-gradient(120% 120% at 0% 100%, rgba(34,211,238,.18), transparent 50%), var(--bg-2); }
+  .contact-box h3 { font-size: 1.4rem; margin-bottom: 10px; letter-spacing: -.01em; }
+  .contact-box p { color: #b7c5d8; margin-bottom: 24px; }
+
+  footer { border-top: 1px solid var(--line); color: var(--muted); padding: 28px 0; font-size: .86rem; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+
+  /* chat assistant */
+  .chat-fab { position: fixed; right: 22px; bottom: 22px; z-index: 40; display: flex; align-items: center; gap: 10px; border: 0; cursor: pointer; padding: 13px 18px 13px 14px; border-radius: 999px; background: var(--grad); color: #fff; font: 600 .92rem "Inter", sans-serif; box-shadow: 0 10px 34px -8px rgba(37,99,235,.8), 0 0 0 1px rgba(255,255,255,.08) inset; transition: transform .2s; }
+  .chat-fab:hover { transform: translateY(-2px); }
+  .chat-fab svg { width: 20px; height: 20px; }
+  .chat-fab .ring { position: absolute; inset: 0; border-radius: 999px; box-shadow: 0 0 0 0 rgba(34,211,238,.55); animation: ping 2.4s infinite; pointer-events: none; }
+  body.chat-open .chat-fab { display: none; }
+  .chat { position: fixed; right: 22px; bottom: 22px; z-index: 41; width: 370px; max-width: calc(100vw - 24px); height: 540px; max-height: calc(100vh - 44px); display: none; flex-direction: column; border-radius: 16px; overflow: hidden; border: 1px solid rgba(37,99,235,.4); background: rgba(8,13,26,.94); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: 0 30px 80px -20px rgba(0,0,0,.8), 0 0 60px -12px rgba(37,99,235,.45); }
+  body.chat-open .chat { display: flex; animation: pop .25s ease; }
+  @keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+  .chat-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); background: linear-gradient(100deg, rgba(34,211,238,.10), rgba(30,58,138,.25)); }
+  .chat-head .av { width: 34px; height: 34px; border-radius: 10px; background: var(--grad); display: grid; place-items: center; box-shadow: 0 0 18px -4px rgba(37,99,235,.9); }
+  .chat-head .av svg { width: 18px; height: 18px; }
+  .chat-head b { display: block; font-size: .95rem; }
+  .chat-head small { color: var(--muted); font-size: .76rem; display: flex; align-items: center; gap: 6px; }
+  .chat-head small::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #34d399; }
+  .chat-x { margin-left: auto; background: none; border: 0; color: var(--muted); font-size: 1.4rem; line-height: 1; cursor: pointer; padding: 4px 6px; }
+  .chat-x:hover { color: var(--ink); }
+  .chat-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; scroll-behavior: smooth; }
+  .msg { max-width: 86%; padding: 10px 13px; border-radius: 14px; font-size: .9rem; line-height: 1.5; animation: pop .2s ease; white-space: pre-wrap; }
+  .msg.bot { align-self: flex-start; background: rgba(255,255,255,.06); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+  .msg.me { align-self: flex-end; background: linear-gradient(120deg, #2563eb, #1e3a8a); color: #fff; border-bottom-right-radius: 4px; }
+  .msg.sum { font: .8rem/1.6 var(--mono); color: #c4d2e6; background: rgba(34,211,238,.06); border-color: rgba(34,211,238,.25); max-width: 100%; }
+  .dots { display: inline-flex; gap: 4px; padding: 4px 2px; }
+  .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: bounce 1s infinite; }
+  .dots i:nth-child(2) { animation-delay: .15s; } .dots i:nth-child(3) { animation-delay: .3s; }
+  @keyframes bounce { 0%,80%,100% { opacity: .3; transform: none; } 40% { opacity: 1; transform: translateY(-3px); } }
+  .quick { display: flex; flex-wrap: wrap; gap: 7px; align-self: flex-start; }
+  .quick button { border: 1px solid rgba(34,211,238,.35); background: rgba(34,211,238,.06); color: var(--ink); border-radius: 999px; padding: 6px 12px; font: 500 .82rem "Inter", sans-serif; cursor: pointer; transition: background .2s, border-color .2s; }
+  .quick button:hover { background: rgba(34,211,238,.16); border-color: var(--cyan); }
+  .quick a.btn { padding: 10px 16px; font-size: .88rem; }
+  .chat-in { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+  .chat-in textarea { flex: 1; resize: none; height: 42px; max-height: 110px; border-radius: 10px; border: 1px solid var(--line); background: rgba(255,255,255,.04); color: var(--ink); padding: 10px 12px; font: .9rem "Inter", sans-serif; outline: none; }
+  .chat-in textarea:focus { border-color: rgba(34,211,238,.6); box-shadow: 0 0 0 3px rgba(34,211,238,.12); }
+  .chat-in textarea:disabled { opacity: .45; }
+  .chat-in button { width: 42px; border: 0; border-radius: 10px; background: var(--grad); color: #fff; cursor: pointer; display: grid; place-items: center; }
+  .chat-in button:disabled { opacity: .4; cursor: default; }
+  .chat-in button svg { width: 18px; height: 18px; }
+  @media (max-width: 520px) { .chat { right: 12px; bottom: 12px; height: calc(100vh - 24px); } .chat-fab span.t { display: none; } .chat-fab { padding: 14px; } }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 980px) {
+    nav a.navlink { display: none; }
+    .hero .wrap { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .contact { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    .grid-3, .steps, .people { grid-template-columns: 1fr; }
+    .steps::before { display: none; }
+    section.block { padding: 68px 0; }
+    .contact-list li { grid-template-columns: 1fr; gap: 2px; }
+    .console-body { min-height: 0; font-size: .76rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body class="lang-fr">
+<div class="aurora" aria-hidden="true"></div>
+
+<header id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top">
+      <span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="10" cy="18" r="2"/><path d="M7.7 7 16.2 7.8M7 7.8 9.3 16.2M16.8 9.6 11.4 16.6"/></svg></span>
+      Proconsult
+    </a>
+    <nav>
+      <a class="navlink" href="#services"><span class="en">Services</span><span class="fr">Services</span></a>
+      <a class="navlink" href="#approach"><span class="en">Approach</span><span class="fr">Approche</span></a>
+      <a class="navlink" href="#work"><span class="en">Our work</span><span class="fr">Réalisations</span></a>
+      <a class="navlink" href="#about"><span class="en">About</span><span class="fr">À propos</span></a>
+      <a class="navlink" href="#contact"><span class="en">Contact</span><span class="fr">Contact</span></a>
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Switch language / Changer de langue"><span class="en">FR</span><span class="fr">EN</span></button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div>
+      <div class="pill"><span class="dot"></span><span>Infor SyteLine &middot; CloudSuite Industrial &middot; <span class="en">since 2001</span><span class="fr">depuis 2001</span></span></div>
+      <h1>
+        <span class="en">SyteLine expertise for</span><span class="fr">L'expertise SyteLine pour</span>
+        <span class="typed-line"><span class="grad-text" id="typed"></span><span class="caret"></span></span>
+      </h1>
+      <p class="lead">
+        <span class="en">Proconsult Technologies helps manufacturers and distributors get the full potential out of their SyteLine ERP: implementation, upgrades and SaaS migrations, customization, integration, reporting and ongoing support. On site or remote.</span>
+        <span class="fr">Proconsult Technologies aide les manufacturiers et distributeurs à tirer le plein potentiel de leur ERP SyteLine&nbsp;: implantation, mises à niveau et migrations SaaS, personnalisation, intégration, rapports et soutien continu. Chez vous ou à distance.</span>
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#contact" data-chat><span class="en">Start a conversation</span><span class="fr">Parlons de votre projet</span> &rarr;</a>
+        <a class="btn btn-ghost" href="#services"><span class="en">Our services</span><span class="fr">Nos services</span></a>
+      </div>
+    </div>
+
+    <div class="console reveal" aria-label="SyteLine diagnostic animation">
+      <div class="console-bar"><i></i><i></i><i></i><span>proconsult://syteline-assist</span></div>
+      <div class="console-body" id="console"></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat reveal"><div class="num grad-text" data-count="2001">2001</div><div class="lbl"><span class="en">Serving SyteLine clients since</span><span class="fr">Au service des clients SyteLine depuis</span></div></div>
+    <div class="stat reveal"><div class="num grad-text" data-count="34" data-suffix="+">34+</div><div class="lbl"><span class="en">Years of SyteLine experience</span><span class="fr">Années d'expérience SyteLine</span></div></div>
+    <div class="stat reveal"><div class="num grad-text">5 &rarr; SaaS</div><div class="lbl"><span class="en">Every SyteLine version, on-premise and cloud</span><span class="fr">Toutes les versions SyteLine, sur site et infonuagique</span></div></div>
+    <div class="stat reveal"><div class="num grad-text">CA / US</div><div class="lbl"><span class="en">Clients across Canada and the United States</span><span class="fr">Clients au Canada et aux États-Unis</span></div></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services" class="block">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">01 &middot; <span class="en">Services</span><span class="fr">Services</span></div>
+      <h2><span class="en">Everything your SyteLine ERP needs, big or small</span><span class="fr">Tous vos besoins SyteLine, petits ou grands</span></h2>
+      <p><span class="en">We work on site or remotely, as a complete project team or alongside your own IT staff.</span><span class="fr">Nous travaillons chez vous ou à distance, comme équipe de projet complète ou en appui à votre équipe TI.</span></p>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div>
+        <h3><span class="en">Implementation &amp; installation</span><span class="fr">Implantation et installation</span></h3>
+        <p><span class="en">New SyteLine implementations, environment setup and functional configuration across all modules.</span><span class="fr">Nouvelles implantations SyteLine, mise en place des environnements et configuration fonctionnelle de tous les modules.</span></p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M17.5 19a4.5 4.5 0 1 0-1.4-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19h11.5Z"/><path d="m12 16 0-6m-2.5 2.5L12 10l2.5 2.5"/></svg></div>
+        <h3><span class="en">Upgrades, migrations &amp; data conversion</span><span class="fr">Mises à niveau, migrations et conversion de données</span></h3>
+        <p><span class="en">Version upgrades, moves to Infor's cloud (SaaS), and data conversion to and from other systems.</span><span class="fr">Mises à niveau de version, passage à l'infonuagique d'Infor (SaaS) et conversion de données vers ou depuis d'autres systèmes.</span></p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/><path d="m14 4-4 16"/></svg></div>
+        <h3><span class="en">Forms &amp; customization</span><span class="fr">Formulaires et personnalisation</span></h3>
+        <p><span class="en">Form design, custom fields and logic, IDOs and stored procedures, built to survive upgrades.</span><span class="fr">Conception de formulaires, champs et logique sur mesure, IDO et procédures stockées, conçus pour survivre aux mises à niveau.</span></p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 7h11"/><path d="m12 4 3 3-3 3"/><path d="M20 17H9"/><path d="m12 14-3 3 3 3"/></svg></div>
+        <h3><span class="en">EDI &amp; systems integration</span><span class="fr">EDI et intégration de systèmes</span></h3>
+        <p><span class="en">EDI with customers and suppliers, and integration with other ERPs, shop-floor, time-tracking and third-party systems.</span><span class="fr">EDI avec vos clients et fournisseurs, et intégration avec d'autres ERP, systèmes d'atelier, de saisie du temps et applications tierces.</span></p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z"/><path d="M14 3v6h6"/><path d="M8 17v-3m4 3v-6m4 6v-2"/></svg></div>
+        <h3><span class="en">Reports &amp; documents</span><span class="fr">Rapports et documents</span></h3>
+        <p><span class="en">Custom invoices, packing slips, purchase orders and statements, plus SQL Server Reporting Services reports.</span><span class="fr">Factures, bordereaux de livraison, bons de commande et états de compte personnalisés, et rapports SQL Server Reporting Services.</span></p>
+      </div>
+      <div class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+        <h3><span class="en">Database administration &amp; performance</span><span class="fr">Administration de bases de données et performance</span></h3>
+        <p><span class="en">SQL Server and Progress OpenEdge administration, tuning, monitoring, archiving, backup and contingency planning.</span><span class="fr">Administration SQL Server et Progress OpenEdge, optimisation, surveillance, archivage, sauvegarde et plan de contingence.</span></p>
+      </div>
+    </div>
+    <div class="other reveal">
+      <h3><span class="en">Also</span><span class="fr">Aussi</span></h3>
+      <div class="chips">
+        <span class="chip"><span class="en">Functional training (all modules)</span><span class="fr">Formation fonctionnelle (tous les modules)</span></span>
+        <span class="chip"><span class="en">MRP / planning diagnostics</span><span class="fr">Diagnostics MRP / planification</span></span>
+        <span class="chip"><span class="en">Transact-SQL &amp; Progress OpenEdge programming</span><span class="fr">Programmation Transact-SQL et Progress OpenEdge</span></span>
+        <span class="chip"><span class="en">Business intelligence (SSAS, SSIS)</span><span class="fr">Informatique décisionnelle (SSAS, SSIS)</span></span>
+        <span class="chip"><span class="en">Project management</span><span class="fr">Gestion de projet</span></span>
+        <span class="chip"><span class="en">Ongoing support</span><span class="fr">Soutien continu</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section id="approach" class="block">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">02 &middot; <span class="en">Our approach</span><span class="fr">Notre approche</span></div>
+      <h2><span class="en">Personalized and professional, from first meeting to follow-up</span><span class="fr">Personnalisée et professionnelle, de la première rencontre au suivi</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="n">01</div>
+        <div class="card">
+          <h3><span class="en">Planning and cost/benefit analysis</span><span class="fr">Planification et étude coûts/bénéfices</span></h3>
+          <p><span class="en">We start by understanding your business and the issues that affect it. Processes and needs are documented in a detailed specification, with an estimate based on your expectations and your budget, for your approval.</span><span class="fr">Nous commençons par comprendre votre entreprise et les enjeux qui l'affectent. Les processus et besoins sont documentés dans une spécification détaillée, avec une estimation adaptée à vos attentes et à votre budget, soumise à votre approbation.</span></p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="n">02</div>
+        <div class="card">
+          <h3><span class="en">Implementation</span><span class="fr">Implantation des solutions</span></h3>
+          <p><span class="en">Your users test every change with us so the result truly meets the need, and we adjust as we go. Solutions go into production with proper training and knowledge transfer.</span><span class="fr">Vos utilisateurs testent chaque modification avec nous pour s'assurer qu'elle répond bien au besoin, et nous ajustons au fur et à mesure. Les solutions sont déployées en production avec une formation et un transfert de connaissances adaptés.</span></p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="n">03</div>
+        <div class="card">
+          <h3><span class="en">Support</span><span class="fr">Soutien</span></h3>
+          <p><span class="en">After go-live, we make sure your users understand and use the solution, and we stay available for questions and follow-up requests.</span><span class="fr">Après la mise en production, nous nous assurons que vos utilisateurs comprennent et utilisent la solution, et nous restons disponibles pour les questions et demandes de suivi.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section id="work" class="block">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">03 &middot; <span class="en">Our work</span><span class="fr">Réalisations</span></div>
+      <h2><span class="en">A few examples of what we've delivered</span><span class="fr">Quelques exemples de nos réalisations</span></h2>
+    </div>
+    <div class="grid-3">
+      <div class="card reveal">
+        <div class="tag"><span class="en">Reporting</span><span class="fr">Rapports</span></div>
+        <h3><span class="en">Professional customer and vendor documents</span><span class="fr">Des documents clients et fournisseurs professionnels</span></h3>
+        <p><span class="en">A rubber manufacturer was sending standard SyteLine documents to its customers and vendors. We customized its order verification, packing slip, purchase order, AP check and customer statement reports with its logo and additional data. Customers and vendors welcomed the change.</span><span class="fr">Un manufacturier de caoutchouc envoyait les documents standards de SyteLine à ses clients et fournisseurs. Nous avons personnalisé ses rapports de vérification de commande, bordereaux de livraison, bons de commande, chèques et états de compte avec son logo et des données additionnelles. Clients et fournisseurs ont bien accueilli le changement.</span></p>
+      </div>
+      <div class="card reveal">
+        <div class="tag"><span class="en">Integration</span><span class="fr">Intégration</span></div>
+        <h3><span class="en">Two ERPs, one order entry</span><span class="fr">Deux ERP, une seule saisie</span></h3>
+        <p><span class="en">After a takeover, a plastic packaging manufacturer had to enter every customer order in two different ERP systems. We built a program that loads orders created in one system into the other automatically, eliminating double entry and keeping both systems accurate.</span><span class="fr">À la suite d'une acquisition, un manufacturier d'emballage de plastique devait saisir chaque commande client dans deux systèmes ERP différents. Nous avons développé un programme qui transfère automatiquement les commandes d'un système à l'autre, éliminant la double saisie et assurant l'exactitude des deux systèmes.</span></p>
+      </div>
+      <div class="card reveal">
+        <div class="tag"><span class="en">Inventory</span><span class="fr">Inventaire</span></div>
+        <h3><span class="en">Barcode inventory control</span><span class="fr">Contrôle d'inventaire par code à barres</span></h3>
+        <p><span class="en">A global flooring leader was losing orders to inaccurate inventory. We developed a barcode-based inventory control system and a physical count module for SyteLine. Employees can now trust the inventory and spend more time with customers.</span><span class="fr">Un chef de file mondial du revêtement de plancher perdait des commandes à cause d'un inventaire inexact. Nous avons développé pour SyteLine un système de contrôle d'inventaire par code à barres et un module d'inventaire physique. Les employés peuvent maintenant se fier à l'inventaire et consacrer plus de temps aux clients.</span></p>
+      </div>
+      <div class="card reveal">
+        <div class="tag"><span class="en">Sales</span><span class="fr">Ventes</span></div>
+        <h3><span class="en">Protecting margins on every order</span><span class="fr">Protéger la marge sur chaque commande</span></h3>
+        <p><span class="en">A paper products company had strong sales but little profit, because of steep discounts and high shipping costs. We built an order monitoring and release system that makes sure each order meets a minimum margin. Sales held and profits rose substantially.</span><span class="fr">Une entreprise de produits de papier avait de bonnes ventes mais peu de profits, à cause d'escomptes importants et de frais de transport élevés. Nous avons développé un système de suivi et de libération des commandes qui assure une marge minimale sur chacune. Les ventes se sont maintenues et les profits ont augmenté de façon importante.</span></p>
+      </div>
+      <div class="card reveal">
+        <div class="tag"><span class="en">Performance</span><span class="fr">Performance</span></div>
+        <h3><span class="en">A faster SyteLine through archiving</span><span class="fr">Un SyteLine plus rapide grâce à l'archivage</span></h3>
+        <p><span class="en">An electronics parts manufacturer saw SyteLine gradually slow down as its database grew. We put in place a yearly archiving plan that moves older data to separate databases, greatly improving performance while keeping the history available.</span><span class="fr">Un manufacturier de composantes électroniques voyait SyteLine ralentir à mesure que sa base de données grossissait. Nous avons mis en place un plan d'archivage annuel qui déplace les anciennes données vers des bases distinctes, améliorant grandement la performance tout en conservant l'historique.</span></p>
+      </div>
+      <div class="card reveal" style="border-color:rgba(59,130,246,.4);background:radial-gradient(120% 100% at 100% 0%, rgba(30,64,175,.22), transparent 55%), radial-gradient(120% 100% at 0% 100%, rgba(34,211,238,.14), transparent 55%), var(--bg-2);">
+        <h3 style="font-size:1.25rem;"><span class="en">Have a SyteLine challenge?</span><span class="fr">Un défi SyteLine?</span></h3>
+        <p><span class="en">Tell us about it. We'll help you scope it and estimate it.</span><span class="fr">Parlez-nous-en. Nous vous aiderons à le définir et à l'estimer.</span></p>
+        <p style="margin-top:20px;"><a class="btn btn-primary" href="#contact"><span class="en">Contact us</span><span class="fr">Nous joindre</span> &rarr;</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="block">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">04 &middot; <span class="en">About us</span><span class="fr">À propos</span></div>
+      <h2><span class="en">Experienced consultants, personal service</span><span class="fr">Des consultants chevronnés, un service personnalisé</span></h2>
+    </div>
+    <div class="about-text reveal">
+      <p><span class="en">Proconsult Technologies Inc. has been offering personalized and professional SyteLine services since 2001. Our team of experienced consultants helps you regain control of SyteLine and use it to its full potential. Whether your needs are big or small, we have the expertise to handle them.</span><span class="fr">Depuis 2001, Proconsult Technologies Inc. offre des services SyteLine professionnels et personnalisés. Notre équipe de consultants chevronnés vous aide à reprendre le contrôle de SyteLine et à l'exploiter à son plein potentiel. Peu importe l'ampleur de vos besoins, nous avons l'expertise pour y répondre.</span></p>
+    </div>
+    <div class="people">
+      <div class="card person reveal">
+        <div class="avatar">PP</div>
+        <h3>Paul Pichette</h3>
+        <div class="title"><span class="en">President and co-founder</span><span class="fr">Président et cofondateur</span></div>
+        <p><span class="en">With more than 34 years of SyteLine experience, from version 5 to today's cloud releases, Paul has led numerous successful implementations, upgrades and customization projects. He brings the specialized expertise your company needs to meet its technology goals.</span><span class="fr">Avec plus de 34 ans d'expérience SyteLine, de la version 5 jusqu'aux versions infonuagiques actuelles, Paul a mené de nombreux projets réussis d'implantation, de mise à niveau et de personnalisation. Il apporte l'expertise spécialisée dont votre entreprise a besoin pour atteindre ses objectifs technologiques.</span></p>
+        <p class="mail"><a href="mailto:paul@proconsult.ca">paul@proconsult.ca</a></p>
+      </div>
+      <div class="card person reveal">
+        <div class="avatar">FP</div>
+        <h3>François Pichette</h3>
+        <div class="title"><span class="en">Co-founder</span><span class="fr">Cofondateur</span></div>
+        <p><span class="en">François's SyteLine know-how has helped companies achieve substantial cost savings and get the most out of their ERP. His expertise can supplement your existing team to deliver timely SyteLine solutions.</span><span class="fr">Le savoir-faire SyteLine de François a permis à des entreprises de réaliser des économies substantielles et de tirer le maximum de leur ERP. Son expertise peut compléter votre équipe pour livrer des solutions SyteLine dans les délais.</span></p>
+        <p class="mail"><a href="mailto:francois@proconsult.ca">francois@proconsult.ca</a></p>
+      </div>
+    </div>
+    <p class="note reveal"><span class="en">Our team of consultants also provides programming, reporting, training and database services.</span><span class="fr">Notre équipe de consultants offre aussi des services de programmation, de rapports, de formation et de bases de données.</span></p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="block">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">05 &middot; <span class="en">Contact</span><span class="fr">Contact</span></div>
+      <h2><span class="en">Let's talk about your SyteLine needs</span><span class="fr">Parlons de vos besoins SyteLine</span></h2>
+    </div>
+    <div class="contact">
+      <div class="card reveal">
+        <h3 style="margin-bottom:4px;">Proconsult Technologies Inc.</h3>
+        <ul class="contact-list">
+          <li><span class="k"><span class="en">Address</span><span class="fr">Adresse</span></span><span>678, rue du Souvenir<br>Saint-Eustache (Québec) J7R 5C4<br>Canada</span></li>
+          <li><span class="k"><span class="en">Phone</span><span class="fr">Téléphone</span></span><span><a href="tel:+15149286505">514-928-6505</a><br><span style="color:var(--muted);font-size:.9rem;"><span class="en">Monday to Friday, 8:30 AM to 5:00 PM (Eastern)</span><span class="fr">Lundi au vendredi, 8 h 30 à 17 h (heure de l'Est)</span></span></span></li>
+          <li><span class="k"><span class="en">Email</span><span class="fr">Courriel</span></span><span><a href="mailto:info@proconsult.ca">info@proconsult.ca</a></span></li>
+          <li><span class="k"><span class="en">Follow us</span><span class="fr">Suivez-nous</span></span><span><a href="https://www.linkedin.com/company/technologies-proconsult" target="_blank" rel="noopener">LinkedIn</a> &nbsp;&middot;&nbsp; <a href="https://www.facebook.com/pages/Proconsult-Technologies-Inc/549463988518550" target="_blank" rel="noopener">Facebook</a></span></li>
+        </ul>
+      </div>
+      <div class="contact-box reveal">
+        <div class="kicker" style="margin-bottom:14px;">&gt; <span class="en">new_project</span><span class="fr">nouveau_projet</span></div>
+        <h3><span class="en">Send us a message</span><span class="fr">Écrivez-nous</span></h3>
+        <p><span class="en">Tell us what you're working on: your SyteLine version, the module or process involved and your timeline. We'll get back to you quickly.</span><span class="fr">Décrivez-nous votre projet&nbsp;: votre version de SyteLine, le module ou le processus concerné et votre échéancier. Nous vous répondrons rapidement.</span></p>
+        <div class="cta" style="margin-top:0;"><a class="btn btn-primary" href="#contact" data-chat><span class="en">Open the assistant</span><span class="fr">Ouvrir l'assistant</span> &rarr;</a>
+        <a class="btn btn-ghost" href="mailto:info@proconsult.ca?subject=SyteLine"><span class="en">Email us directly</span><span class="fr">Nous écrire directement</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr">2026</span> Proconsult Technologies Inc.</span>
+    <span>Infor&reg; and SyteLine&reg; <span class="en">are trademarks of Infor.</span><span class="fr">sont des marques de commerce d'Infor.</span></span>
+  </div>
+</footer>
+
+
+<!-- CHAT ASSISTANT -->
+<button class="chat-fab" id="chatFab" type="button" aria-label="SyteLine assistant">
+  <span class="ring"></span>
+  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5A8 8 0 1 1 21 12Z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg>
+  <span class="t"><span class="en">SyteLine assistant</span><span class="fr">Assistant SyteLine</span></span>
+</button>
+<div class="chat" id="chat" role="dialog" aria-label="SyteLine assistant">
+  <div class="chat-head">
+    <div class="av"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="6" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="10" cy="18" r="2"/><path d="M7.7 7 16.2 7.8M7 7.8 9.3 16.2M16.8 9.6 11.4 16.6"/></svg></div>
+    <div><b><span class="en">SyteLine assistant</span><span class="fr">Assistant SyteLine</span></b><small><span class="en">Proconsult replies within one business day</span><span class="fr">Proconsult répond en un jour ouvrable</span></small></div>
+    <button class="chat-x" id="chatX" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div class="chat-log" id="chatLog" aria-live="polite"></div>
+  <form class="chat-in" id="chatForm" autocomplete="on">
+    <textarea id="chatTxt" rows="1" disabled></textarea>
+    <button type="submit" id="chatSend" disabled aria-label="Send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </form>
+</div>
+
+<script>
+(function () {
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- language ---------- */
+  var saved = null;
+  try { saved = localStorage.getItem("pc-lang"); } catch (e) {}
+  var navLang = (navigator.language || "fr").toLowerCase();
+  var lang = saved || (navLang.indexOf("fr") === 0 ? "fr" : "en");
+  var qp = new URLSearchParams(location.search).get("lang");
+  if (qp === "en" || qp === "fr") lang = qp;
+  function applyLang(l) { document.body.classList.remove("lang-en","lang-fr"); document.body.classList.add("lang-" + l); document.documentElement.lang = l; }
+  applyLang(lang);
+  document.getElementById("langBtn").addEventListener("click", function () {
+    lang = lang === "fr" ? "en" : "fr";
+    applyLang(lang);
+    try { localStorage.setItem("pc-lang", lang); } catch (e) {}
+    restartTyping(); runConsole();
+  });
+  document.getElementById("yr").textContent = new Date().getFullYear();
+
+  /* ---------- header on scroll ---------- */
+  var hdr = document.getElementById("hdr");
+  function onScroll() { hdr.classList.toggle("scrolled", window.scrollY > 20); }
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  /* ---------- typing headline ---------- */
+  var phrases = {
+    en: ["your SaaS migration.", "your EDI integrations.", "your custom forms.", "your reports.", "your MRP.", "your database performance."],
+    fr: ["votre migration SaaS.", "vos intégrations EDI.", "vos formulaires sur mesure.", "vos rapports.", "votre MRP.", "la performance de vos bases."]
+  };
+  var typedEl = document.getElementById("typed"), tTimer = null;
+  function restartTyping() {
+    clearTimeout(tTimer);
+    var list = phrases[lang], i = 0, j = 0, del = false;
+    if (reduce) { typedEl.textContent = list[0]; return; }
+    (function tick() {
+      var w = list[i];
+      typedEl.textContent = w.slice(0, j);
+      if (!del && j < w.length) { j++; tTimer = setTimeout(tick, 55); }
+      else if (!del) { del = true; tTimer = setTimeout(tick, 1800); }
+      else if (j > 0) { j--; tTimer = setTimeout(tick, 28); }
+      else { del = false; i = (i + 1) % list.length; tTimer = setTimeout(tick, 300); }
+    })();
+  }
+  restartTyping();
+
+  /* ---------- diagnostic console ---------- */
+  var scripts = {
+    en: [
+      ["p", "> assess --erp syteline --target saas"],
+      ["t", "Reading environment and customizations"],
+      ["b", "Forms & IDO extensions", "mapped"],
+      ["b", "Stored procedures & triggers", "reviewed"],
+      ["b", "EDI 850 / 855 / 810 flows", "validated"],
+      ["b", "MRP parameters", "checked"],
+      ["b", "SQL Server / OpenEdge health", "tuned"],
+      ["ok", "Migration plan ready. Estimate on your approval."],
+      ["p", "> next: talk to a consultant"]
+    ],
+    fr: [
+      ["p", "> analyser --erp syteline --cible saas"],
+      ["t", "Lecture de l'environnement et des personnalisations"],
+      ["b", "Formulaires et extensions IDO", "cartographiés"],
+      ["b", "Procédures stockées et déclencheurs", "révisés"],
+      ["b", "Flux EDI 850 / 855 / 810", "validés"],
+      ["b", "Paramètres MRP", "vérifiés"],
+      ["b", "Santé SQL Server / OpenEdge", "optimisée"],
+      ["ok", "Plan de migration prêt. Estimation soumise à votre approbation."],
+      ["p", "> suite : parler à un consultant"]
+    ]
+  };
+  var con = document.getElementById("console"), cTimers = [], cRun = 0;
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  function runConsole() {
+    cTimers.forEach(clearTimeout); cTimers = []; con.innerHTML = "";
+    var run = ++cRun, lines = scripts[lang], delay = 300;
+    lines.forEach(function (ln) {
+      cTimers.push(setTimeout(function () {
+        if (run !== cRun) return;
+        var d = document.createElement("div");
+        if (ln[0] === "p") d.innerHTML = '<span class="p">' + esc(ln[1]) + "</span>";
+        else if (ln[0] === "t") d.innerHTML = '<span class="dim">&middot;&middot; ' + esc(ln[1]) + "&hellip;</span>";
+        else if (ln[0] === "ok") d.innerHTML = '<span class="ok">&#10003;</span> <span class="hl">' + esc(ln[1]) + "</span>";
+        else {
+          d.className = "row";
+          d.innerHTML = '<span class="ok">&#10003;</span><span class="lbl">' + esc(ln[1]) + '</span><span class="bar"><b></b></span><span class="dim st">' + esc(ln[2]) + "</span>";
+          var b = d.querySelector(".bar b");
+          setTimeout(function () { b.style.width = "100%"; }, 40);
+        }
+        con.appendChild(d);
+      }, reduce ? 0 : delay));
+      delay += ln[0] === "b" ? 650 : 900;
+    });
+    if (!reduce) cTimers.push(setTimeout(function () { if (run === cRun) runConsole(); }, delay + 6000));
+  }
+  runConsole();
+
+  /* ---------- neural network canvas ---------- */
+  var cv = document.getElementById("net"), ctx = cv.getContext("2d");
+  var W, H, dpr, nodes = [], mouse = { x: -9999, y: -9999 }, visible = true, raf;
+  function size() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = cv.clientWidth; H = cv.clientHeight;
+    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = Math.round(Math.min(110, (W * H) / 14000));
+    nodes = [];
+    for (var i = 0; i < count; i++) nodes.push({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.6 + .6, ph: Math.random() * 6.28 });
+  }
+  function frame(t) {
+    ctx.clearRect(0, 0, W, H);
+    var max = 135, i, j, a, b, dx, dy, d;
+    for (i = 0; i < nodes.length; i++) {
+      a = nodes[i];
+      if (!reduce) { a.x += a.vx; a.y += a.vy; }
+      if (a.x < 0 || a.x > W) a.vx *= -1;
+      if (a.y < 0 || a.y > H) a.vy *= -1;
+      dx = mouse.x - a.x; dy = mouse.y - a.y; d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 180 && !reduce) { a.x += dx * .006; a.y += dy * .006; }
+    }
+    for (i = 0; i < nodes.length; i++) {
+      a = nodes[i];
+      for (j = i + 1; j < nodes.length; j++) {
+        b = nodes[j]; dx = a.x - b.x; dy = a.y - b.y; d = dx * dx + dy * dy;
+        if (d < max * max) {
+          var o = 1 - Math.sqrt(d) / max;
+          var g = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+          g.addColorStop(0, "rgba(34,211,238," + o * .35 + ")");
+          g.addColorStop(1, "rgba(30,64,175," + o * .35 + ")");
+          ctx.strokeStyle = g; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        }
+      }
+      dx = mouse.x - a.x; dy = mouse.y - a.y; d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 180) {
+        ctx.strokeStyle = "rgba(34,211,238," + (1 - d / 180) * .6 + ")";
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+      }
+    }
+    for (i = 0; i < nodes.length; i++) {
+      a = nodes[i];
+      var pulse = .55 + .45 * Math.sin(t / 900 + a.ph);
+      ctx.fillStyle = "rgba(190,230,255," + (.35 + pulse * .55) + ")";
+      ctx.shadowColor = "rgba(34,211,238,.9)"; ctx.shadowBlur = 8 * pulse;
+      ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, 6.283); ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    if (visible && !reduce) raf = requestAnimationFrame(frame);
+  }
+  size();
+  window.addEventListener("resize", function () { size(); if (reduce) frame(0); });
+  var hero = document.querySelector(".hero");
+  hero.addEventListener("mousemove", function (e) { var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+  hero.addEventListener("mouseleave", function () { mouse.x = mouse.y = -9999; });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      visible = es[0].isIntersecting; cancelAnimationFrame(raf);
+      if (visible && !reduce) raf = requestAnimationFrame(frame);
+    }).observe(hero);
+  }
+  if (reduce) frame(0); else raf = requestAnimationFrame(frame);
+
+  /* ---------- card spotlight ---------- */
+  document.querySelectorAll(".card").forEach(function (c) {
+    c.addEventListener("mousemove", function (e) {
+      var r = c.getBoundingClientRect();
+      c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      c.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
+
+  /* ---------- chat assistant (scripted, opens an email to info@) ---------- */
+  var chatEl = document.body, log = document.getElementById("chatLog"), txt = document.getElementById("chatTxt"),
+      send = document.getElementById("chatSend"), form = document.getElementById("chatForm"), started = false, step = 0, ans = {};
+  function T(en, fr) { return '<span class="en">' + en + '</span><span class="fr">' + fr + "</span>"; }
+  var steps = [
+    { key: "topic", q: T("Hi! I'm Proconsult's SyteLine assistant. What can we help you with?", "Bonjour! Je suis l'assistant SyteLine de Proconsult. Comment pouvons-nous vous aider?"),
+      chips: [["SaaS migration","Migration SaaS"],["Version upgrade","Mise à niveau"],["Forms & customization","Formulaires et personnalisation"],["EDI & integration","EDI et intégration"],["Reports & documents","Rapports et documents"],["Database & performance","Bases de données et performance"],["MRP / planning","MRP / planification"],["Something else","Autre chose"]] },
+    { key: "version", q: T("Which SyteLine version are you on?", "Quelle version de SyteLine utilisez-vous?"),
+      chips: [["SyteLine 7 or earlier","SyteLine 7 ou antérieure"],["SyteLine 8 / 9","SyteLine 8 / 9"],["SyteLine 10","SyteLine 10"],["CloudSuite (SaaS)","CloudSuite (SaaS)"],["Not sure","Je ne sais pas"]], free: true },
+    { key: "details", q: T("Tell me a bit about the project: what you want to achieve, and your timeline if you have one.", "Parlez-moi un peu du projet : ce que vous voulez accomplir, et votre échéancier s'il y en a un."),
+      ph: ["Describe your project…", "Décrivez votre projet…"] },
+    { key: "name", q: T("Thanks! What's your name and company?", "Merci! Quel est votre nom et votre entreprise?"), ph: ["Name, company", "Nom, entreprise"] },
+    { key: "reach", q: T("And the best email or phone number to reach you?", "Et le meilleur courriel ou numéro pour vous joindre?"), ph: ["Email or phone", "Courriel ou téléphone"] }
+  ];
+  function scroll() { log.scrollTop = log.scrollHeight; }
+  function add(cls, html) { var d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html; log.appendChild(d); scroll(); return d; }
+  function addMe(t) { var d = document.createElement("div"); d.className = "msg me"; d.textContent = t; log.appendChild(d); scroll(); }
+  function clearQuick() { log.querySelectorAll(".quick").forEach(function (q) { q.remove(); }); }
+  function setInput(on, ph) {
+    txt.disabled = send.disabled = !on;
+    txt.placeholder = on ? (ph ? ph[lang === "fr" ? 1 : 0] : (lang === "fr" ? "Écrivez votre réponse…" : "Type your answer…")) : "";
+    if (on) setTimeout(function () { txt.focus(); }, 50);
+  }
+  function botSay(html, then) {
+    var d = add("bot", '<span class="dots"><i></i><i></i><i></i></span>');
+    setTimeout(function () { d.innerHTML = html; scroll(); if (then) then(); }, reduce ? 0 : 700);
+  }
+  function ask() {
+    var s = steps[step];
+    botSay(s.q, function () {
+      if (s.chips) {
+        var q = document.createElement("div"); q.className = "quick";
+        s.chips.forEach(function (c) {
+          var b = document.createElement("button"); b.type = "button"; b.innerHTML = T(c[0], c[1]);
+          b.onclick = function () { answer(lang === "fr" ? c[1] : c[0]); };
+          q.appendChild(b);
+        });
+        log.appendChild(q); scroll();
+      }
+      setInput(!s.chips || s.free, s.ph);
+    });
+  }
+  function answer(v) {
+    v = (v || "").trim(); if (!v) return;
+    clearQuick(); addMe(v); ans[steps[step].key] = v; txt.value = ""; setInput(false);
+    step++;
+    if (step < steps.length) ask(); else finish();
+  }
+  function finish() {
+    var fr = lang === "fr";
+    var L = fr ? ["Besoin", "Version", "Projet", "Nom / entreprise", "Pour me joindre"] : ["Need", "Version", "Project", "Name / company", "Reach me at"];
+    var body = (fr ? "Bonjour Proconsult,\n\n" : "Hello Proconsult,\n\n") +
+      L[0] + ": " + ans.topic + "\n" + L[1] + ": " + ans.version + "\n" + L[3] + ": " + ans.name + "\n" + L[4] + ": " + ans.reach + "\n\n" +
+      L[2] + ":\n" + ans.details + "\n\n" + (fr ? "(Envoyé depuis l'assistant de proconsult.ca)" : "(Sent from the proconsult.ca assistant)");
+    var subject = "SyteLine - " + ans.topic + " - " + ans.name;
+    var href = "mailto:info@proconsult.ca?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    botSay(T("Here's a summary of your request:", "Voici le résumé de votre demande :"), function () {
+      var d = document.createElement("div"); d.className = "msg bot sum"; d.textContent = body; log.appendChild(d);
+      botSay(T("Click below to send it to info@proconsult.ca. It opens in your email app, ready to send.", "Cliquez ci-dessous pour l'envoyer à info@proconsult.ca. Le message s'ouvre dans votre application de courriel, prêt à envoyer."), function () {
+        var q = document.createElement("div"); q.className = "quick";
+        q.innerHTML = '<a class="btn btn-primary" href="' + href + '">' + T("Send to info@proconsult.ca", "Envoyer à info@proconsult.ca") + " &rarr;</a>";
+        var r = document.createElement("button"); r.type = "button"; r.innerHTML = T("Start over", "Recommencer"); r.onclick = reset;
+        q.appendChild(r); log.appendChild(q); scroll();
+      });
+    });
+  }
+  function reset() { log.innerHTML = ""; step = 0; ans = {}; setInput(false); ask(); }
+  function openChat() { chatEl.classList.add("chat-open"); if (!started) { started = true; ask(); } }
+  document.getElementById("chatFab").addEventListener("click", openChat);
+  document.getElementById("chatX").addEventListener("click", function () { chatEl.classList.remove("chat-open"); });
+  document.querySelectorAll("[data-chat]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); openChat(); }); });
+  form.addEventListener("submit", function (e) { e.preventDefault(); if (!txt.disabled) answer(txt.value); });
+  txt.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!txt.disabled) answer(txt.value); } });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") chatEl.classList.remove("chat-open"); });
+
+  /* ---------- scroll reveal + counters ---------- */
+  function count(el) {
+    var end = +el.getAttribute("data-count"), suf = el.getAttribute("data-suffix") || "";
+    var start = end > 1000 ? end - 60 : 0, t0 = null;
+    (function step(ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / 1400, 1), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(start + (end - start) * e) + suf;
+      if (p < 1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+  var revs = document.querySelectorAll(".reveal");
+  if (!("IntersectionObserver" in window) || reduce) { revs.forEach(function (r) { r.classList.add("in"); }); }
+  else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var el = en.target, sibs = el.parentElement.querySelectorAll(":scope > .reveal");
+        var idx = Array.prototype.indexOf.call(sibs, el);
+        el.style.transitionDelay = Math.max(0, idx) * 80 + "ms";
+        el.classList.add("in");
+        var n = el.querySelector("[data-count]"); if (n) count(n);
+        io.unobserve(el);
+      });
+    }, { threshold: .15, rootMargin: "0px 0px -40px 0px" });
+    revs.forEach(function (r) { io.observe(r); });
+  }
+})();
+</script>
+</body>
+</html>
